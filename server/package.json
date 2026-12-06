@@ -11,6 +11,6 @@
   "dependencies": {
     "bufferutil": "^4.2.0",
     "utf-8-validate": "^5.0.2",
-    "ws": "^8.23.0"
+    "ws": "^8.23.1"
   }
 }
