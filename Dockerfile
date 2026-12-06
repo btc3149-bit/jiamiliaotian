@@ -1,6 +1,6 @@
 # Use a Node.js 22 Alpine base image for the backend builder
 # 使用 Node.js 22 Alpine 基础镜像作为后端构建器
-FROM node:22-alpine AS backend-builder
+FROM node:25-alpine AS backend-builder
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ COPY server/server.js ./server/
 
 # Frontend build stage
 # 前端构建阶段
-FROM node:22-alpine AS frontend-builder
+FROM node:25-alpine AS frontend-builder
 
 WORKDIR /app
 
@@ -42,7 +42,7 @@ RUN npm run build:docker
 # repository Node was 16.x (EOL, no more security updates).
 # 运行时阶段：以 node:22-alpine 为基座（第 31 条）。旧写法
 # 纯 Alpine + apk nodejs 实际跑的是 Node 16.x（已 EOL）。
-FROM node:22-alpine
+FROM node:25-alpine
 
 # Install Nginx (Node.js itself comes with the base image)
 # 安装 Nginx（Node.js 已由基础镜像提供）
